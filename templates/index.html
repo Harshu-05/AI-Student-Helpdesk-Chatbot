@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Student Helpdesk Chatbot{% endblock %}
+{% block body %}
+<main class="wrap">
+<section class="hero"><div><span class="eyebrow">AI-POWERED STUDENT SUPPORT</span><h1>How can we help you today?</h1><p>Ask about admissions, courses, fees, scholarships, internships, placements or uploaded college documents.</p></div><div class="hero-icon">AI</div></section>
+{% if notifications %}<section class="panel"><h2>College announcements</h2>{% for n in notifications %}<div class="notice"><strong>{{n.title}}</strong><p>{{n.message}}</p></div>{% endfor %}</section>{% endif %}
+<section class="chat-card">
+<div class="chat-head"><div><strong>Student Helpdesk</strong><small><span class="dot"></span> Online</small></div><div class="chat-tools">
+<select id="language"><option value="en">English</option><option value="te">తెలుగు (Telugu – translation enabled if configured)</option></select>
+<button id="voiceBtn" class="secondary" type="button">🎙 Voice</button><button id="speakToggle" class="secondary" type="button">🔊 Read answers</button></div></div>
+<div class="suggestions"><button data-q="What is the admission process?">Admissions</button><button data-q="What courses are offered?">Courses</button><button data-q="How can I apply for a scholarship?">Scholarships</button><button data-q="What placement preparation is available?">Placements</button></div>
+<div id="messages" class="messages"><div class="bubble bot">Hello! I can answer college FAQs and search information from uploaded PDF documents. What would you like to know?</div></div>
+<form id="chatForm" class="composer"><input id="question" maxlength="1000" placeholder="Type your question..." required><button id="sendBtn">Send</button></form>
+<p class="hint">You can also use the microphone if your browser supports speech recognition.</p>
+</section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='chat.js') }}"></script>{% endblock %}

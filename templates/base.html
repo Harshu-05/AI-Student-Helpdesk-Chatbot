@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Student Helpdesk{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head><body>
+<nav class="nav"><a class="brand" href="{{ url_for('home') }}">🎓 Student Helpdesk</a>
+<div class="navlinks"><a href="{{ url_for('home') }}">Chat</a><a href="{{ url_for('scholarship') }}">Scholarships</a><a href="{{ url_for('placement') }}">Placement Prep</a>
+{% if logged_in_user %}<a href="{{ url_for('student_dashboard') }}">My Dashboard</a><a href="{{ url_for('logout') }}">Logout</a>
+{% else %}<a href="{{ url_for('login') }}">Student Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+<a href="{{ url_for('admin_login') }}">Admin</a></div></nav>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+<footer class="footer">AI Student Helpdesk · Verify official dates, fees and policies with your college.</footer>
+<script src="{{ url_for('static',filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
